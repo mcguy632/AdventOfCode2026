@@ -1,22 +1,26 @@
 with open("03-input.txt") as f:
     data = f.read()
 
-data = data.split('\n') #data[x][y] = column x row y
+data = data.splitlines() #data[x][y] = column x row y
 
 square_count = 0
 num_rows = len(data)
-for row in range(len(data)):
-    for char in range(len(data[row])):
+num_cols = len(data[0])
+for row in range(num_rows):
+    for char in range(num_cols):
         if data[row][char] == '#':
-            #look forward in the row
-            for char2 in range(1,len(data[row][char:])): #char2 = horizontal distance from char to whatever character we're checking
-                if row+char2 > num_rows-1: #account for 0 indexing
-                    break #cant fit a square in space left to check so no point in checking anything else
-                top_r = (data[row][char+char2] == '#')
-                bot_l = (data[row+char2][char] == '#')
-                bot_r = (data[row+char2][char+char2] == '#')
+            #corner found
+            #check triangle formed by the diagonal from the character
+            for vertical_d in range(num_rows - row):
+                for horizontal_d in range(1,num_cols):
+                    r2, c2 = row + vertical_d, char + horizontal_d
+                    r3, c3 = row + horizontal_d, char - vertical_d
+                    r4, c4 = r2 + horizontal_d, c2 - vertical_d
 
-                if top_r & bot_l & bot_r:
-                    square_count+=1
+                    if c2 >= num_cols or r4 >= num_rows or c3 < 0:
+                        break
+
+                    if data[r2][c2] == '#' and data[r3][c3] == '#' and data[r4][c4] == '#':
+                        square_count += 1
 
 print(square_count)
