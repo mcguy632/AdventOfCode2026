@@ -10,7 +10,7 @@ for row in range(num_rows):
     for char in range(num_cols):
         if data[row][char] == '#':
             #corner found
-            #check triangle formed by the diagonal from the character
+            #check everything below and along from char found
             for vertical_d in range(num_rows - row):
                 for horizontal_d in range(1,num_cols):
                     r2, c2 = row + vertical_d, char + horizontal_d
